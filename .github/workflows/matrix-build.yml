@@ -1,0 +1,36 @@
+name: Multi-Platform Matrix Build (e12838d)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    name: Matrix Build for version ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        version: [14, 16, 18]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: matrix-e12838d
+        run: echo "Building for version ${{ matrix.version }}"
+
+      - name: Setup Node.js ${{ matrix.version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.version }}
+
+      - name: Generate build artifact
+        run: |
+          echo "This is the build output for Node version ${{ matrix.version }}" > output-${{ matrix.version }}.txt
+          cat output-${{ matrix.version }}.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-e12838d-v${{ matrix.version }}
+          path: output-${{ matrix.version }}.txt
